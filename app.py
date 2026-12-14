@@ -9,8 +9,25 @@ mon = [
 gio_hang = {}  # mã món -> số lượng trong giỏ
 
 
+def _tim_mon(ma_mon):
+    for item in mon:
+        if item["ma"] == ma_mon:
+            return item
+    return None
+
+
 def them_vao_gio(ma_mon, so_luong):
-    pass
+    if so_luong <= 0: return False
+    item = _tim_mon(ma_mon)
+    if item is None:
+        return False
+
+    so_luong_moi = gio_hang.get(ma_mon, 0) + so_luong
+    if so_luong_moi > item["con_lai"]:
+        return False
+
+    gio_hang[ma_mon] = so_luong_moi
+    return True
 
 
 def xem_gio_hang():
