@@ -42,7 +42,7 @@ def xem_gio_hang():
             thanh_tien = item["gia"] * so_luong
             tong_tien += thanh_tien
             print(f"{item['ten']} | SL: {so_luong} | Thanh tien: {thanh_tien}")
-
+# Tong tien chua bao gom PHI_DONG_GOI
     return tong_tien
 
 
